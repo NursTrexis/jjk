@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Almaty IT College - Ведущий IT колледж Казахстана</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(99, 102, 241, 0.3);
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #e0e7ff;
+            text-decoration: none;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #6366f1, #8b5cf6);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .burger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .burger span {
+            width: 25px;
+            height: 3px;
+            background: #6366f1;
+            border-radius: 3px;
+        }
+
+        .hero {
+            margin-top: 80px;
+            padding: 100px 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.1) 0%, transparent 50%);
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientShift 3s ease infinite;
+            position: relative;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { filter: hue-rotate(0deg); }
+            50% { filter: hue-rotate(20deg); }
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #c7d2fe;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .cta-button {
+            padding: 1rem 3rem;
+            font-size: 1.1rem;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
+            position: relative;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(99, 102, 241, 0.6);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 4rem auto;
+            padding: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+            border-radius: 20px;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            transition: all 0.3s;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-10px);
+            border-color: rgba(99, 102, 241, 0.6);
+            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.3);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: #c7d2fe;
+            margin-top: 0.5rem;
+        }
+
+        section {
+            max-width: 1400px;
+            margin: 6rem auto;
+            padding: 2rem;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            color: #c7d2fe;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .about-image {
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .advantage-card {
+            padding: 2rem;
+            background: rgba(26, 31, 58, 0.6);
+            border-radius: 20px;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            transition: all 0.3s;
+        }
+
+        .advantage-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(99, 102, 241, 0.6);
+            background: rgba(26, 31, 58, 0.8);
+        }
+
+        .advantage-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .advantage-icon img {
+            width: 80px;
+            height: 80px;
+            filter: brightness(0) invert(1);
+            opacity: 0.8;
+        }
+
+        .advantage-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #a5b4fc;
+        }
+
+        .advantage-card p {
+            color: #c7d2fe;
+            line-height: 1.6;
+        }
+
+        .payment-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .payment-card {
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+            border-radius: 20px;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .payment-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(99, 102, 241, 0.6);
+            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.3);
+        }
+
+        .payment-card h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .vendors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .vendor-logo {
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        .vendor-logo:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: scale(1.05);
+        }
+
+        .vendor-logo img {
+            max-width: 150px;
+            height: auto;
+            filter: brightness(0) invert(1);
+            opacity: 0.7;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            border-radius: 20px;
+            overflow: hidden;
+            background: rgba(26, 31, 58, 0.6);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            transition: all 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(99, 102, 241, 0.6);
+            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.3);
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .project-card:hover .project-image img {
+            transform: scale(1.1);
+        }
+
+        .project-info {
+            padding: 1.5rem;
+        }
+
+        .project-info h3 {
+            color: #a5b4fc;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-info p {
+            color: #c7d2fe;
+        }
+
+        .student-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .gallery-item {
+            border-radius: 20px;
+            overflow: hidden;
+            background: rgba(26, 31, 58, 0.6);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            border-color: rgba(99, 102, 241, 0.6);
+            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.3);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item span {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1rem;
+            background: linear-gradient(to top, rgba(10, 14, 39, 0.95), transparent);
+            color: white;
+            font-weight: bold;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            padding: 1rem;
+            background: rgba(26, 31, 58, 0.6);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 10px;
+            color: white;
+            font-size: 1rem;
+        }
+
+        .contact-form input::placeholder,
+        .contact-form textarea::placeholder {
+            color: #8b92c8;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: rgba(99, 102, 241, 0.6);
+        }
+
+        .contact-form button {
+            padding: 1rem;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+
+        .contact-form button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+            margin-top: 1rem;
+            padding: 1rem;
+            background: rgba(26, 31, 58, 0.4);
+            border-radius: 10px;
+        }
+
+        .contact-icon {
+            font-size: 1.5rem;
+        }
+
+        .map-container {
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            height: 100%;
+            min-height: 400px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            filter: invert(90%) hue-rotate(180deg);
+        }
+
+        footer {
+            background: rgba(10, 14, 39, 0.8);
+            border-top: 1px solid rgba(99, 102, 241, 0.3);
+            margin-top: 70px;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            color: #a5b4fc;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section p {
+            color: #c7d2fe;
+            line-height: 1.6;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: #c7d2fe;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #6366f1;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(99, 102, 241, 0.2);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .social-icon:hover {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid rgba(99, 102, 241, 0.2);
+            color: #c7d2fe;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                flex-direction: column;
+                background: rgba(10, 14, 39, 0.98);
+                width: 100%;
+                padding: 2rem;
+                transition: left 0.3s;
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .burger {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .contact-content,
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .projects-grid,
+            .student-gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">Almaty IT College</div>
+            <div class="burger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#about">О колледже</a></li>
+                <li><a href="#advantages">Преимущества</a></li>
+                <li><a href="#payment">Оплата</a></li>
+                <li><a href="#vendors">IT-вендоры</a></li>
+                <li><a href="#projects">Проекты</a></li>
+                <li><a href="#student-life">Студенческая жизнь</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <h1>Almaty IT College</h1>
+        <p>Создаем будущее технологий вместе с вами</p>
+        <button class="cta-button">Начать обучение</button>
+    </div>
+
+    <section>
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number">500+</div>
+                <div class="stat-label">Студентов</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">95%</div>
+                <div class="stat-label">Трудоустройство</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">50+</div>
+                <div class="stat-label">Партнеров</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">10+</div>
+                <div class="stat-label">Лет опыта</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2>О колледже</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>Almaty IT College - ведущее учебное заведение Казахстана, специализирующееся на подготовке IT-специалистов мирового уровня.</p>
+                <p>Мы предлагаем современные образовательные программы, разработанные совместно с ведущими IT-компаниями. Наши выпускники успешно работают в крупнейших технологических компаниях Казахстана и мира.</p>
+                <p>Колледж оснащен современными компьютерными классами, лабораториями и коворкинг-пространствами для реализации студенческих проектов.</p>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&h=600&fit=crop" alt="IT Education">
+            </div>
+        </div>
+    </section>
+
+    <section id="advantages">
+        <h2>Наши преимущества</h2>
+        <div class="advantages-grid">
+            <div class="advantage-card">
+                <div class="advantage-icon"><img src="https://optim.tildacdn.pro/tild3236-3631-4966-b763-393533316437/-/resize/160x/-/format/webp/teacher.png.webp" alt=""></div>
+                <h3>Опытные преподаватели</h3>
+                <p>Преподаватели-практики с опытом работы в ведущих IT-компаниях</p>
+            </div>
+            <div class="advantage-card">
+                <div class="advantage-icon"><img src="https://optim.tildacdn.pro/tild3765-3439-4434-a662-656164376631/-/resize/160x/-/format/webp/enjoy.png.webp" alt=""></div>
+                <h3>Гарантия трудоустройства</h3>
+                <p>95% выпускников находят работу в течение 3 месяцев после окончания</p>
+            </div>
+            <div class="advantage-card">
+                <div class="advantage-icon"><img src="https://optim.tildacdn.pro/tild3230-6636-4438-b834-323232336133/-/resize/160x/-/format/webp/computing.png.webp" alt=""></div>
+                <h3>Современные технологии</h3>
+                <p>Изучение актуальных языков программирования и фреймворков</p>
+            </div>
+            <div class="advantage-card">
+                <div class="advantage-icon"><img src="https://optim.tildacdn.pro/tild3033-6434-4662-b832-393338303931/-/resize/160x/-/format/webp/target.png.webp" alt=""></div>
+                <h3>Партнерство с IT-компаниями</h3>
+                <p>Стажировки и проекты с реальными работодателями</p>
+            </div>
+            <div class="advantage-card">
+                <div class="advantage-icon"><img src="https://optim.tildacdn.pro/tild3831-3462-4435-b733-646339643436/-/resize/160x/-/format/webp/qualification.png.webp" alt=""></div>
+                <h3>Международные сертификаты</h3>
+                <p>Возможность получения сертификатов от мировых вендоров</p>
+            </div>
+            <div class="advantage-card">
+                <div class="advantage-icon"><img src="https://optim.tildacdn.pro/tild3864-3864-4666-b333-386334316336/-/resize/160x/-/format/webp/innovation.png.webp" alt=""></div>
+                <h3>English for IT</h3>
+                <p>Специализированные курсы технического английского</p>
+            </div>
+            <div class="advantage-card">
+                <div class="advantage-icon"><img src="https://optim.tildacdn.pro/tild6363-3165-4864-b531-656638343763/-/resize/160x/-/format/webp/communities.png.webp" alt=""></div>
+                <h3>Самое большое IT-комьюнити Казахстана</h3>
+                <p>Специализированные курсы технического английского</p>
+            </div>
+            <div class="advantage-card">
+                <div class="advantage-icon"><img src="https://optim.tildacdn.pro/tild3163-6261-4564-b237-366563323162/-/resize/160x/-/format/webp/book.png.webp" alt=""></div>
+                <h3>Образовательные программы:</h3>
+                <p>1 Программное обеспечение 2 Вычислительная техника и информационные сети</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="payment">
+        <h2>Гибкая система оплаты</h2>
+        <div class="payment-options">
+            <div class="payment-card">
+                <h3>💳 Единовременная оплата</h3>
+                <p>Скидка 10% при оплате за весь год обучения</p>
+            </div>
+            <div class="payment-card">
+                <h3>📅 Помесячная оплата</h3>
+                <p>Удобная рассрочка на весь период обучения без переплат</p>
+            </div>
+            <div class="payment-card">
+                <h3>🎓 Образовательный кредит</h3>
+                <p>Партнерство с банками для получения льготного кредита</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="vendors">
+        <h2>IT-вендора</h2>
+        <div class="vendors-grid">
+            <div class="vendor-logo">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg" alt="Microsoft">
+            </div>
+            <div class="vendor-logo">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Cisco_logo_blue_2016.svg" alt="Cisco">
+            </div>
+            <div class="vendor-logo">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/50/Oracle_logo.svg" alt="Oracle">
+            </div>
+            <div class="vendor-logo">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg" alt="AWS">
+            </div>
+            <div class="vendor-logo">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="Google">
+            </div>
+            <div class="vendor-logo">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg" alt="IBM">
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2>Проекты Astana IT</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-image">
+                    <img src="https://images.unsplash.com/photo-1557821552-17105176677c?w=600&h=400&fit=crop" alt="E-commerce">
+                </div>
+                <div class="project-info">
+                    <h3>E-commerce платформа</h3>
+                    <p>Разработка полнофункционального интернет-магазина с системой оплаты и доставки</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-image">
+                    <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=600&h=400&fit=crop" alt="Mobile App">
+                </div>
+                <div class="project-info">
+                    <h3>Мобильное приложение</h3>
+                    <p>Создание кросс-платформенного приложения для iOS и Android</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-image">
+                    <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&h=400&fit=crop" alt="AI">
+                </div>
+                <div class="project-info">
+                    <h3>AI чат-бот</h3>
+                    <p>Разработка интеллектуального помощника с использованием машинного обучения</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-image">
+                    <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=600&h=400&fit=crop" alt="Cloud">
+                </div>
+                <div class="project-info">
+                    <h3>Cloud решения</h3>
+                    <p>Проектирование и развертывание облачной инфраструктуры</p>
+                </div>
+            </div>
